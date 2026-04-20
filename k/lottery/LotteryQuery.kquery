@@ -1,0 +1,5 @@
+module LotteryQuery (LotteryQuery)
+
+projector [LotteryStream] Lottery {
+    LotteryCreated,ParticipantAdded,LotteryRan
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE data-module SYSTEM "smile-data.dtd">
+        <data-module name="LotteryData"> 
+	<doc></doc>
+	<composite name="Lottery" adt="" extn="false" object-extn="false" > 
+	<doc></doc>
+		<property name="lotteryName" optional="false" pec="primitive"
+ type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+		<property name="amount" optional="false" pec="primitive"
+ type="Int" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+		<property name="participantList" optional="true" pec="primitive"
+ type="String" listable="true"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+		<property name="winner" optional="true" pec="primitive"
+ type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+		<property name="status" optional="false" pec="primitive"
+ type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+	</composite>
+</data-module>

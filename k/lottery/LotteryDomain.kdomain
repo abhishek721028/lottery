@@ -1,0 +1,84 @@
+module LotteryDomain (LotteryDomain)
+
+domain-logic Lottery {
+    function lotteryNameExists(lotteryName:String):Boolean
+    function participantExist(lotteryName:String, participantName:String):Boolean
+    function participantCount(lotteryName:String):Int
+    function isOpenToRun(lotteryName:String):Boolean
+
+}
+
+event-handler[LotteryStream] LotteryStream {
+    LotteryCreated,ParticipantAdded,LotteryRan
+}
+
+/*
+command-set Lottery {
+    domain-logic-ref lottery:Lottery
+    command create {
+        input(lotteryName:String, amount:Int)
+        pre {
+            condition NewLotteryName => !(lottery.lotteryNameExists(input.lotteryName)) failing "Lottery name already exists!"
+        }
+    }
+
+    command addParticipant {
+        input(lotteryName:String, participantName:String)
+        pre {
+            condition lotteryMustExists "Lottery must exist" => lottery.lotteryNameExists(input.lotteryName)
+            condition particpantNotYetAdded "Participant Not yet added" =>
+                !lottery.participantExist(input.lotteryName, input.participantName)
+
+        }
+    }
+
+    command run {
+        input(lotteryName:String)
+        pre {
+            condition NotYetRun => lottery.isOpenToRun(input.lotteryName) failing "it has already run!"
+            condition ExistingLotteryName =>
+                lottery.lotteryNameExists(input.lotteryName) failing "Lottery name does not exists"
+            condition atLeastTwoParticipants =>
+                ExistingLotteryName -> `domainLogicRef.lottery.participantCount(input.lotteryName) > 1`
+                failing "The lottery does not have any participant!"
+        }
+        output(winner:String)
+    }
+}
+*/
+
+
+command-set[LotteryStream] Lottery {
+    domain-logic-ref lottery:Lottery
+    command create {
+        input(lotteryName:String, amount:Int)
+        pre {
+            condition lotterMustNotExist "Lottery must not exist" => !(lottery.lotteryNameExists(input.lotteryName))
+        }
+        event-raised(created:LotteryCreated)
+    }
+
+    command addParticipant {
+        input(lotteryName:String, participantName:String,participantEmail: String)
+        pre {
+            condition lotteryMustExists "Lottery must exist" => lottery.lotteryNameExists(input.lotteryName)
+            condition newParticpant => !lottery.participantExist(input.lotteryName, input.participantName) failing "participant ${input.participantName} is already add to this lottery"
+        }
+        event-raised(added:ParticipantAdded)
+    }
+
+    command run {
+        input (lotteryName: String)
+        pre{
+            condition notYetRun => lottery.isOpenToRun(input.lotteryName) failing "Lottery has already run!"
+            condition existingLotteryName => lottery.lotteryNameExists(input.lotteryName)
+                failing "Lottery name does not exist"
+            condition atLeastTwoParticipants =>
+                existingLotteryName -> `domainLogicRef.lottery.participantCount(input.lotteryName) > 1`
+                failing "The lottery should have at least two participants"
+        }
+        event-raised(ran: LotteryRan)
+        output(winner: String)
+    }
+
+ }

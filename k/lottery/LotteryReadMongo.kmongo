@@ -1,0 +1,15 @@
+module LotteryReadMongo (LotteryReadMongo)
+
+collection LotteryRead {
+  property lotteryName:String
+  property amount:Int
+  property participantList:String*
+  property winner:String?
+  property open:Boolean
+}
+
+
+collection Participant {
+     property name:String
+     property email:String
+}

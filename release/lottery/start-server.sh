@@ -1,0 +1,1 @@
+nohup ./bin/lottery -Dhttp.port=9000 -Dpidfile.path=play.pid & 

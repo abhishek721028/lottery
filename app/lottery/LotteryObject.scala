@@ -1,0 +1,17 @@
+package lottery
+
+import com.iteration3.smile._
+import com.iteration3.Smile
+import com.iteration3.Smile._
+import com.iteration3.smile.SmileModuleObject
+
+
+object LotteryObject extends SmileModuleObject {
+
+lazy val conf = Smile.conf
+
+lazy val lifecycle = grab[LotteryLifeCycle]
+
+
+
+}

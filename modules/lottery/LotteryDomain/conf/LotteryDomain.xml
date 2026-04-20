@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE domain-module SYSTEM "smile-domain.dtd">
+        <domain-module name="LotteryDomain"> 
+	<doc></doc><command-queue name="LotteryDomain" default="true"/>
+	
+	<domain name="Lottery" custom="false" define-only="false" prefix="" > 
+	<doc></doc><funclet name="lotteryNameExists" >
+		<return type="Boolean" optional="false" listable="false"  pec="primitive" />
+		<param name="lotteryName" type="String" optional="false" listable="false"  pec="primitive" /> 
+	<doc></doc> 
+	<expr></expr>
+	</funclet><funclet name="participantExist" >
+		<return type="Boolean" optional="false" listable="false"  pec="primitive" />
+		<param name="lotteryName" type="String" optional="false" listable="false"  pec="primitive" />
+		<param name="participantName" type="String" optional="false" listable="false"  pec="primitive" /> 
+	<doc></doc> 
+	<expr></expr>
+	</funclet><funclet name="participantCount" >
+		<return type="Int" optional="false" listable="false"  pec="primitive" />
+		<param name="lotteryName" type="String" optional="false" listable="false"  pec="primitive" /> 
+	<doc></doc> 
+	<expr></expr>
+	</funclet><funclet name="isOpenToRun" >
+		<return type="Boolean" optional="false" listable="false"  pec="primitive" />
+		<param name="lotteryName" type="String" optional="false" listable="false"  pec="primitive" /> 
+	<doc></doc> 
+	<expr></expr>
+	</funclet>
+	</domain>
+	<stream-handler name="LotteryStream" stream-module-name="LotteryStream"  >
+		<stream-handler-group name="">
+		<event-ref name="LotteryStream::LotteryCreated"/>
+		<event-ref name="LotteryStream::ParticipantAdded"/>
+		<event-ref name="LotteryStream::LotteryRan"/>
+	</stream-handler-group>
+	</stream-handler>
+	<aggregate name="Lottery" stream-module-name="LotteryStream"  ><domain-ref name="lottery" fq-domain="LotteryDomain::Lottery" />
+	<proc name="create" fq-command-queue="LotteryDomain::LotteryDomain"> 
+	<doc></doc><input>
+		<property name="lotteryName" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+		<property name="amount" optional="false" pec="primitive" type="Int" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+	</input><require>
+		<constraint name="lotterMustNotExist" > 
+	<doc>Lottery must not exist</doc> 
+	<message></message> 
+	<expr>(!(domainLogicRef.lottery.lotteryNameExists(input.lotteryName)))</expr>
+	</constraint>
+	</require>
+	<event-raised name="apply">
+		<command-event-property name="created" optional="false"
+              event-ref-name="LotteryCreated" listable="false">
+	</command-event-property>
+	</event-raised><verify/>
+	</proc>
+	<proc name="addParticipant" fq-command-queue="LotteryDomain::LotteryDomain"> 
+	<doc></doc><input>
+		<property name="lotteryName" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+		<property name="participantName" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+		<property name="participantEmail" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+	</input><require>
+		<constraint name="lotteryMustExists" > 
+	<doc>Lottery must exist</doc> 
+	<message></message> 
+	<expr>domainLogicRef.lottery.lotteryNameExists(input.lotteryName)</expr>
+	</constraint>
+		<constraint name="newParticpant" > 
+	<doc></doc> 
+	<message>participant ${input.participantName} is already add to this lottery</message> 
+	<expr>(!(domainLogicRef.lottery.participantExist(input.lotteryName,input.participantName)))</expr>
+	</constraint>
+	</require>
+	<event-raised name="apply">
+		<command-event-property name="added" optional="false"
+              event-ref-name="ParticipantAdded" listable="false">
+	</command-event-property>
+	</event-raised><verify/>
+	</proc>
+	<proc name="run" fq-command-queue="LotteryDomain::LotteryDomain"> 
+	<doc></doc><input>
+		<property name="lotteryName" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+	</input><require>
+		<constraint name="notYetRun" > 
+	<doc></doc> 
+	<message>Lottery has already run!</message> 
+	<expr>domainLogicRef.lottery.isOpenToRun(input.lotteryName)</expr>
+	</constraint>
+		<constraint name="existingLotteryName" > 
+	<doc></doc> 
+	<message>Lottery name does not exist</message> 
+	<expr>domainLogicRef.lottery.lotteryNameExists(input.lotteryName)</expr>
+	</constraint>
+		<constraint name="atLeastTwoParticipants" > 
+	<doc></doc> 
+	<message>The lottery should have at least two participants</message> 
+	<expr>(if(existingLotteryName) {{domainLogicRef.lottery.participantCount(input.lotteryName) &gt; 1}} else true)</expr>
+	</constraint>
+	</require>
+	<event-raised name="apply">
+		<command-event-property name="ran" optional="false"
+              event-ref-name="LotteryRan" listable="false">
+	</command-event-property>
+	</event-raised>
+		<output name="winner" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc>
+	</output><verify/>
+	</proc>
+	</aggregate>
+</domain-module>

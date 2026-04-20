@@ -1,0 +1,11 @@
+project lottery  version 0.1
+
+section lottery {
+    data-module LotteryData at com.metastay.lottery
+    mongo-module LotteryMongo at com.metastay.lotterymongo
+    stream-module LotteryStream at com.metastay.lotterystream
+    mongo-module LotteryReadMongo at com.metastay.lotteryreadmongo
+    query-module LotteryQuery(LotteryReadMongo, LotteryStream) at com.metastay.lotteryquery
+    domain-module LotteryDomain(LotteryMongo,LotteryStream) at com.metastay.lotterydomain
+    play-module LotteryPlay(LotteryData, LotteryDomain, LotteryQuery) at lotteryplay
+}

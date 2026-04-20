@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE mongo-module SYSTEM "smile-mongo.dtd">
+        <mongo-module name="LotteryMongo"> 
+	<doc></doc>
+	<data name="Lottery" read-only="false" idtype="Id" prefix=""
+               extn="false" object-extn="false"> 
+	<doc></doc>
+		<property name="_id" type="Id" optional="false" listable="false" nature="primitive" nullable="false" >
+		</property>
+		<property name="lotteryName" type="String" optional="false" listable="false"  nature="primitive" nullable="false" > 
+	<doc></doc>
+	</property>
+		<property name="participantList" type="String" optional="true" listable="true"  nature="primitive" nullable="false" > 
+	<doc></doc>
+	</property>
+		<property name="open" type="JBoolean" optional="false" listable="false"  nature="primitive" nullable="false" > 
+	<doc></doc>
+	</property>
+	</data>
+</mongo-module>

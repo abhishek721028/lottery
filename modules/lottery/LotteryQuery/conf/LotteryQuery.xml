@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE query-module SYSTEM "smile-query.dtd">
+        <query-module name="LotteryQuery"> 
+	<doc></doc>
+	<projection name="Lottery" stream-module-name="LotteryStream"  >
+		<projection-group name="">
+		<event-ref name="LotteryStream::LotteryCreated"/>
+		<event-ref name="LotteryStream::ParticipantAdded"/>
+		<event-ref name="LotteryStream::LotteryRan"/>
+	</projection-group>
+	</projection>
+</query-module>

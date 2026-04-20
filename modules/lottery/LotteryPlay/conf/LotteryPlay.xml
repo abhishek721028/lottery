@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE play-module SYSTEM "smile-play.dtd">
+        <play-module name="LotteryPlay" route="api" custom-auth="false" > 
+	<doc></doc>
+	
+		<controller name="Lottery" url-fragment="lottery" reader="false"> 
+	<doc></doc>
+		<action name="createLottery" async="true" url-fragment="create-lottery"
+command-ref-name="LotteryDomain::Lottery.create" authenticate="false"
+method="POST" return-status="OK"> 
+	<doc></doc><input>
+		<property name="lotteryName" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+		<property name="amount" optional="false" pec="primitive" type="Int" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+	</input><require/>
+	</action>
+		<action name="addParticipant" async="true" url-fragment="add-participant"
+command-ref-name="LotteryDomain::Lottery.addParticipant" authenticate="false"
+method="POST" return-status="OK"> 
+	<doc></doc><input>
+		<property name="lotteryName" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+		<property name="participantName" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+		<property name="participantEmail" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+	</input><require/>
+	</action>
+		<action name="run" async="true" url-fragment="run"
+command-ref-name="LotteryDomain::Lottery.run" authenticate="false"
+method="POST" return-status="OK"> 
+	<doc></doc><input>
+		<property name="lotteryName" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+	</input><require/>
+		<output name="winner" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc>
+	</output>
+	</action>
+	</controller>
+	
+		<controller name="Lottery" url-fragment="lottery" reader="true" > 
+	<doc></doc>
+		<action name="lotteryList" async="false" url-fragment="lottery-list"
+ command-ref-name="" authenticate="false"
+ method="GET" return-status="OK"  multi-output="false"> 
+	<doc></doc><input></input><require/>
+		<output-shell optional="true" pec="composite" type="LotteryData::Lottery" listable="true"/>
+	</action>
+		<action name="lotteryDetails" async="false" url-fragment="lottery-details"
+ command-ref-name="" authenticate="false"
+ method="GET" return-status="OK"  multi-output="false"> 
+	<doc></doc><input>
+		<property name="lotteryName" optional="false" pec="primitive" type="String" listable="false"> 
+	<doc></doc> 
+	<expr></expr>
+	</property>
+	</input><require/>
+		<output-shell optional="false" pec="composite" type="LotteryData::Lottery" listable="false"/>
+	</action>
+	</controller>
+	
+		<swagger name="api"> 
+	<doc></doc>
+		<swagger-section name="api">
+	
+		<swagger-element fq-action-name="writer::LotteryPlay::Lottery.createLottery"/>
+		
+		<swagger-element fq-action-name="writer::LotteryPlay::Lottery.addParticipant"/>
+		
+		<swagger-element fq-action-name="writer::LotteryPlay::Lottery.run"/>
+	
+		<swagger-element fq-action-name="reader::LotteryPlay::Lottery.lotteryList"/>
+		
+		<swagger-element fq-action-name="reader::LotteryPlay::Lottery.lotteryDetails"/>
+	</swagger-section>
+	</swagger>
+</play-module>

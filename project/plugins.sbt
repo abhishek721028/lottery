@@ -1,0 +1,9 @@
+// The Typesafe repository 
+resolvers += "Typesafe repository" at "https://repo.typesafe.com/typesafe/releases/"
+
+resolvers  += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+
+// Use the Play sbt plugin for Play projects
+addSbtPlugin("com.typesafe.play" % "sbt-plugin" % "2.6.20")
+// addSbtPlugin("io.get-coursier" % "sbt-coursier" % "1.0.0-RC6")
+

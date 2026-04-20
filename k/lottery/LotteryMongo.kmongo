@@ -1,0 +1,9 @@
+module LotteryMongo (LotteryMongo)
+
+collection Lottery {
+        property lotteryName:String
+        //property amount:Int
+        property participantList:String*
+       //property winner:String?
+        property open:Boolean
+    }

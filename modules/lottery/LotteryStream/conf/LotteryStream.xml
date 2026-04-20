@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE stream-module SYSTEM "smile-stream.dtd">
+        <stream-module name="LotteryStream"> 
+	<doc></doc><event name="LotteryCreated"  archived="false" replaced-event="">
+		<event-property name="lotteryName" optional="false" pec="primitive" type="String"
+ listable="false"> 
+	<doc></doc>
+	</event-property>
+		<event-property name="amount" optional="false" pec="primitive" type="Int"
+ listable="false"> 
+	<doc></doc>
+	</event-property>
+	</event><event name="ParticipantAdded"  archived="false" replaced-event="">
+		<event-property name="lotteryName" optional="false" pec="primitive" type="String"
+ listable="false"> 
+	<doc></doc>
+	</event-property>
+		<event-property name="participantName" optional="false" pec="primitive" type="String"
+ listable="false"> 
+	<doc></doc>
+	</event-property>
+		<event-property name="participantEmail" optional="false" pec="primitive" type="String"
+ listable="false"> 
+	<doc></doc>
+	</event-property>
+	</event><event name="LotteryRan"  archived="false" replaced-event="">
+		<event-property name="lotteryName" optional="false" pec="primitive" type="String"
+ listable="false"> 
+	<doc></doc>
+	</event-property>
+		<event-property name="winner" optional="false" pec="primitive" type="String"
+ listable="false"> 
+	<doc></doc>
+	</event-property>
+	</event>
+</stream-module>

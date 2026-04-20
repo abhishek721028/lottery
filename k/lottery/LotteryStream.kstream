@@ -1,0 +1,5 @@
+module LotteryStream (LotteryStream)
+
+event LotteryCreated(lotteryName: String, amount: Int)
+event ParticipantAdded(lotteryName: String, participantName: String, participantEmail:String)
+event LotteryRan(lotteryName: String, winner: String)

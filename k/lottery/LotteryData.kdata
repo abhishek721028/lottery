@@ -1,0 +1,3 @@
+module LotteryData (LotteryData)
+
+data Lottery (lotteryName:String, amount:Int, participantList:String*, winner:String?,  status:String)

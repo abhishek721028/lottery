@@ -1,0 +1,23 @@
+module LotteryPlay (LotteryPlay)
+route "api"
+
+web-reader Lottery {
+  view lotteryList (GET){
+      output(LotteryData::Lottery*)
+  }
+  view lotteryDetails (GET){
+      input(lotteryName:String)
+      output(LotteryData::Lottery)
+  }
+}
+
+web-writer Lottery {
+    command-action createLottery(POST) LotteryDomain::Lottery.create
+    command-action addParticipant(POST) LotteryDomain::Lottery.addParticipant
+    command-action run(POST) LotteryDomain::Lottery.run
+}
+
+swagger api {
+  writer LotteryPlay::Lottery
+  reader LotteryPlay::Lottery
+}

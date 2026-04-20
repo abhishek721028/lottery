@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+            <!DOCTYPE smile SYSTEM "smile.dtd">
+            <smile name="Lottery" good-name="lottery" smile-version="4.4.4" model-name="lottery" release-name="Lottery" version="0.1">
+                      
+	
+		<group name="lottery">
+		<module name="LotteryData" display-name="LotteryData" sbt-module="true" import-component="" version="SNAPSHOT" location="com.metastay.lottery" type="DATA" category="server" >
+	</module>
+		<module name="LotteryMongo" display-name="LotteryMongo" sbt-module="true" import-component="" version="SNAPSHOT" location="com.metastay.lotterymongo" type="MONGO" category="server" >
+	</module>
+		<module name="LotteryStream" display-name="LotteryStream" sbt-module="true" import-component="" version="SNAPSHOT" location="com.metastay.lotterystream" type="STREAM" category="server" >
+	</module>
+		<module name="LotteryReadMongo" display-name="LotteryReadMongo" sbt-module="true" import-component="" version="SNAPSHOT" location="com.metastay.lotteryreadmongo" type="MONGO" category="server" >
+	</module>
+		<module name="LotteryQuery" display-name="LotteryQuery" sbt-module="true" import-component="" version="SNAPSHOT" location="com.metastay.lotteryquery" type="QUERY" category="server" >
+	<depends-on name="LotteryReadMongo"/>
+	<depends-on name="LotteryStream"/>
+	</module>
+		<module name="LotteryDomain" display-name="LotteryDomain" sbt-module="true" import-component="" version="SNAPSHOT" location="com.metastay.lotterydomain" type="DOMAIN" category="server" >
+	<depends-on name="LotteryMongo"/>
+	<depends-on name="LotteryStream"/>
+	</module>
+		<module name="LotteryPlay" display-name="LotteryPlay" sbt-module="true" import-component="" version="SNAPSHOT" location="lotteryplay" type="PLAY" category="server" >
+	<depends-on name="LotteryData"/>
+	<depends-on name="LotteryDomain"/>
+	<depends-on name="LotteryQuery"/>
+	</module>
+	</group>
+	<bundle name="lottery"> 
+</bundle><elephant-tusk><header>project lottery version 0.1</header><module-entry name="LotteryData" group-name="lottery">
+ <content>data-module LotteryData at com.metastay.lottery</content>
+ </module-entry>
+          
+<module-entry name="LotteryMongo" group-name="lottery">
+ <content>mongo-module LotteryMongo at com.metastay.lotterymongo</content>
+ </module-entry>
+          
+<module-entry name="LotteryStream" group-name="lottery">
+ <content>stream-module LotteryStream at com.metastay.lotterystream</content>
+ </module-entry>
+          
+<module-entry name="LotteryReadMongo" group-name="lottery">
+ <content>mongo-module LotteryReadMongo at com.metastay.lotteryreadmongo</content>
+ </module-entry>
+          
+<module-entry name="LotteryQuery" group-name="lottery">
+ <content>query-module LotteryQuery(LotteryReadMongo, LotteryStream) at com.metastay.lotteryquery</content>
+ </module-entry>
+          
+<module-entry name="LotteryDomain" group-name="lottery">
+ <content>domain-module LotteryDomain(LotteryMongo,LotteryStream) at com.metastay.lotterydomain</content>
+ </module-entry>
+          
+<module-entry name="LotteryPlay" group-name="lottery">
+ <content>play-module LotteryPlay(LotteryData, LotteryDomain, LotteryQuery) at lotteryplay</content>
+ </module-entry>
+          </elephant-tusk>
+</smile>

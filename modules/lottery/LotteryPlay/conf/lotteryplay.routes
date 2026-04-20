@@ -1,0 +1,11 @@
+GET     /          lotteryplay.controllers.Application.index
+
+
+#smile - dont edit anything below.
+
+GET     /api     lotteryplay.swagger.LotteryPlaySwaggerSpec.api
+POST /lottery/create-lottery						lotteryplay.writer.lottery.LotteryWebWriterCode.createLotteryAction
+POST /lottery/add-participant						lotteryplay.writer.lottery.LotteryWebWriterCode.addParticipantAction
+POST /lottery/run						lotteryplay.writer.lottery.LotteryWebWriterCode.runAction
+GET /lottery/lottery-list						lotteryplay.reader.lottery.LotteryWebReaderCode.lotteryListView
+GET /lottery/lottery-details						lotteryplay.reader.lottery.LotteryWebReaderCode.lotteryDetailsView

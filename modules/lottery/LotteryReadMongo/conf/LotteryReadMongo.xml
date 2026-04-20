@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE mongo-module SYSTEM "smile-mongo.dtd">
+        <mongo-module name="LotteryReadMongo"> 
+	<doc></doc>
+	<data name="LotteryRead" read-only="false" idtype="Id" prefix=""
+               extn="false" object-extn="false"> 
+	<doc></doc>
+		<property name="_id" type="Id" optional="false" listable="false" nature="primitive" nullable="false" >
+		</property>
+		<property name="lotteryName" type="String" optional="false" listable="false"  nature="primitive" nullable="false" > 
+	<doc></doc>
+	</property>
+		<property name="amount" type="Int" optional="false" listable="false"  nature="primitive" nullable="false" > 
+	<doc></doc>
+	</property>
+		<property name="participantList" type="String" optional="true" listable="true"  nature="primitive" nullable="false" > 
+	<doc></doc>
+	</property>
+		<property name="winner" type="String" optional="true" listable="false"  nature="primitive" nullable="false" > 
+	<doc></doc>
+	</property>
+		<property name="open" type="JBoolean" optional="false" listable="false"  nature="primitive" nullable="false" > 
+	<doc></doc>
+	</property>
+	</data>
+	<data name="Participant" read-only="false" idtype="Id" prefix=""
+               extn="false" object-extn="false"> 
+	<doc></doc>
+		<property name="_id" type="Id" optional="false" listable="false" nature="primitive" nullable="false" >
+		</property>
+		<property name="name" type="String" optional="false" listable="false"  nature="primitive" nullable="false" > 
+	<doc></doc>
+	</property>
+		<property name="email" type="String" optional="false" listable="false"  nature="primitive" nullable="false" > 
+	<doc></doc>
+	</property>
+	</data>
+</mongo-module>
